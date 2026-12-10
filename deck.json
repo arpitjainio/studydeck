@@ -14,5 +14,10 @@
     "tags": [
       "python"
     ]
+  },
+  {
+    "question": "what is a decorator?",
+    "answer": "A function that wraps a function",
+    "tags": []
   }
 ]
