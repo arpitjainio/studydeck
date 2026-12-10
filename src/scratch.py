@@ -1,3 +1,4 @@
+import argparse
 from dataclasses import asdict, dataclass, field
 
 
@@ -60,3 +61,27 @@ print(
 print(
     d2.meta
 )  # A) {'name': 'mine'}  B) {}  — why? B) because Deck class is using default_factory
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="studydeck")
+    cmd = p.add_subparsers(dest="cmd")
+    add = cmd.add_parser("add", help="Adds a card")
+    add.add_argument("question")
+    add.add_argument("answer")
+    add.add_argument("--tag", help="Repetable tags", default=[], action="append")
+    list = cmd.add_parser("list", help="list cards")
+    list.add_argument("--tag", help="filter by tag")
+    cmd.add_parser("stats")
+
+    return p
+
+
+def main(argv: list[str] | None = None):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    print(args)
+
+
+if __name__ == "__main__":
+    main()

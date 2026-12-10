@@ -1,0 +1,18 @@
+[
+  {
+    "question": "What is Generator",
+    "answer": "A lazy-yield operator",
+    "tags": [
+      "python",
+      "generator",
+      "Lazy"
+    ]
+  },
+  {
+    "question": "What is Recursion",
+    "answer": "an call to self recursively until the exit condition met",
+    "tags": [
+      "python"
+    ]
+  }
+]

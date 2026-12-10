@@ -23,4 +23,4 @@ class Card:
         if tags is None:
             tags = []
 
-        return cls(question=question, answer=answer, tags=tags)
+        return cls(question=question, answer=answer, tags=list(tags))
