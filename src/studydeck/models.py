@@ -1,4 +1,5 @@
 from dataclasses import asdict, dataclass, field
+from typing import Self
 
 
 @dataclass
@@ -11,7 +12,7 @@ class Card:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, data: dict):
+    def from_dict(cls, data: dict) -> Self:
         question = data.get("question")
         answer = data.get("answer")
         tags = data.get("tags")
@@ -22,4 +23,4 @@ class Card:
         if tags is None:
             tags = []
 
-        return cls(question, answer, tags)
+        return cls(question=question, answer=answer, tags=tags)

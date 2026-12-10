@@ -23,7 +23,7 @@ class Deck:
         try:
             raw = json.loads(self.path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as e:
-            raise ValueError(f"corrput deck file: {self.path}") from e
+            raise ValueError(f"corrupt deck file: {self.path}") from e
 
         self.cards = [Card.from_dict(d) for d in raw]
 

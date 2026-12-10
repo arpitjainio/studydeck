@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from studydeck.deck import Deck
 from studydeck.models import Card
 
@@ -31,3 +33,10 @@ def test_load_missing_file(tmp_path: Path):
     deck.load()
 
     assert len(deck) == 0
+
+
+def test_load_corrupt_raises(tmp_path: Path):
+    bad = tmp_path / "bad.json"
+    bad.write_text("{broken")
+    with pytest.raises(ValueError):
+        Deck(bad).load()
