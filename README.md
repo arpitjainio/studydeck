@@ -1,7 +1,15 @@
-### 2026-12-10 · C1.1
+# studydeck
 
-- Built: Card + Deck + JSON round-trip + 3 tests passing, src/ layout, hatchling build
-- Hardest drill: pytest test-writing (new territory)
-- Challenge: predicted correct (field + default_factory); verified
-- Stuck: writing tests → resolved with pytest intro
-- Clicked: build mechanism, ModuleNotFoundError root cause
+A command-line spaced-repetition flashcard engine.
+
+## Usage
+
+    uv sync
+    uv run studydeck add "What is a decorator?" "A function that wraps a function"
+    uv run studydeck list
+    uv run studydeck stats
+
+## Development
+
+    uv run pytest -v
+    uv run ruff check .
