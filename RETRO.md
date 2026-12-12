@@ -24,3 +24,12 @@ Exit codes
 | `1`   | runtime/internal failure                                        |
 | `2`   | usage or validation error                                       |
 | `130` | user interrupt (Ctrl-C) — defer unless you handle it explicitly |
+
+### 2026-12-19 · C1.3
+
+- Built: DeckError taxonomy, DeckCorruptError, CardValidationError, with-based save, CLI catch boundary, --verbose
+- Tests: 7 passed (added test_errors.py: 2 tests)
+- Challenge: load_a/b/c cause/context/display — matched predictions
+- Gap to re-drill: try/finally around yield in @contextmanager
+- Clicked: Exception taxonomy
+- Next: C1.4 (generators/iterators + typing 80/20)
