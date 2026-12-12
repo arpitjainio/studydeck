@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from studydeck.deck import Deck
+from studydeck.errors import DeckError
 from studydeck.models import Card
 
 DEFAULT_DECK_PATH = Path("deck.json")
@@ -57,6 +58,9 @@ def build_parser() -> argparse.ArgumentParser:
     list = cmd.add_parser("list", help="list cards")
     list.add_argument("--tag", help="filter by tag")
     cmd.add_parser("stats")
+    p.add_argument(
+        "-v", "--verbose", action="store_true", help="show full traceback on error"
+    )
 
     return p
 
@@ -65,23 +69,27 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     deck = Deck(DEFAULT_DECK_PATH)
-    deck.load()
-    cmd = args.cmd
 
-    if cmd == "add":
-        cmd_add(
-            deck=deck,
-            question=args.question,
-            answer=args.answer,
-            tags=args.tag,
-        )
-    elif cmd == "list":
-        cmd_list(deck=deck, tag=args.tag)
-    elif cmd == "stats":
-        cmd_stats(deck=deck)
-    else:
-        parser.print_help()
-        sys.exit(2)
+    try:
+        deck.load()
+        cmd = args.cmd
+
+        if cmd == "add":
+            cmd_add(
+                deck=deck,
+                question=args.question,
+                answer=args.answer,
+                tags=args.tag,
+            )
+        elif cmd == "list":
+            cmd_list(deck=deck, tag=args.tag)
+        elif cmd == "stats":
+            cmd_stats(deck=deck)
+    except DeckError as e:
+        if args.verbose:
+            raise
+        print(f"studydeck: error: {e}", file=sys.stderr)
+        return 2
 
     return 0
 

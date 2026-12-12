@@ -1,6 +1,8 @@
 from dataclasses import asdict, dataclass, field
 from typing import Self
 
+from studydeck.errors import CardValidationError
+
 
 @dataclass
 class Card:
@@ -18,7 +20,7 @@ class Card:
         tags = data.get("tags")
 
         if question is None or answer is None:
-            raise ValueError("question and answer are mandatory")
+            raise CardValidationError("question and answer are mandatory")
 
         if tags is None:
             tags = []

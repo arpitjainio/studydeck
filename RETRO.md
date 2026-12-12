@@ -5,3 +5,22 @@
 - Challenge: predicted correct (field + default_factory); verified
 - Stuck: writing tests → resolved with pytest intro
 - Clicked: build mechanism, ModuleNotFoundError root cause
+
+### 2026-12-12 · C1.2
+
+- Built: studydeck CLI (add/list/stats), [project.scripts], entry point, first CI workflow
+- TDD moment: wrote failing test for from_dict aliasing, then fixed it (4 tests green)
+- Pushed to GitHub — CI status: ___
+- Hardest: ___
+- Next: C1.3 (exceptions & context managers — proper error taxonomy in Deck)
+
+### 2026-12-12 . C1.3
+
+Exit codes
+
+| Code  | Meaning                                                         |
+| ----- | --------------------------------------------------------------- |
+| `0`   | success                                                         |
+| `1`   | runtime/internal failure                                        |
+| `2`   | usage or validation error                                       |
+| `130` | user interrupt (Ctrl-C) — defer unless you handle it explicitly |

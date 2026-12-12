@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from studydeck.errors import DeckCorruptError
 from studydeck.models import Card
 
 
@@ -23,15 +24,18 @@ class Deck:
         try:
             raw = json.loads(self.path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as e:
-            raise ValueError(f"corrupt deck file: {self.path}") from e
+            raise DeckCorruptError(f"corrupt deck file: {self.path}") from e
 
         self.cards = [Card.from_dict(d) for d in raw]
 
     def save(self) -> None:  # write JSON list of card dicts, indent=2
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(
-            json.dumps([c.to_dict() for c in self.cards], indent=2), encoding="utf-8"
-        )
+        with self.path.open("w", encoding="utf-8") as f:
+            json.dump(
+                obj=[c.to_dict() for c in self.cards],
+                fp=f,
+                indent=2,
+            )
 
     def __len__(self) -> int:
         return len(self.cards)

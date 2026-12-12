@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from studydeck.deck import Deck
+from studydeck.errors import DeckCorruptError
 from studydeck.models import Card
 
 
@@ -38,5 +39,5 @@ def test_load_missing_file(tmp_path: Path):
 def test_load_corrupt_raises(tmp_path: Path):
     bad = tmp_path / "bad.json"
     bad.write_text("{broken")
-    with pytest.raises(ValueError):
+    with pytest.raises(DeckCorruptError):
         Deck(bad).load()
