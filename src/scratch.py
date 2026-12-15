@@ -85,42 +85,70 @@
 #
 # if __name__ == "__main__":
 #     main()
-
-
-import json
-from contextlib import contextmanager, suppress
-from pathlib import Path
-
-
-class DeckCorruptError(Exception):
-    pass
-
-
-def load(path: Path):
-    try:
-        json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        raise DeckCorruptError(f"corrupt deck {path}") from e
-
-
-def load_clean(path: Path):
-    try:
-        json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        raise DeckCorruptError(f"corrupt deck {path}") from None
-
-
-def delete_missing_file(path: Path):
-    with suppress(FileNotFoundError):
-        path.unlink()
-
-
-@contextmanager
-def mark_running(path: Path):
-    flag = path.with_suffix(".running")
-    flag.touch()
-
-    try:
-        yield flag
-    finally:
-        path.unlink(missing_ok=True)
+#
+#
+# import json
+# from contextlib import contextmanager, suppress
+# from pathlib import Path
+#
+#
+# class DeckCorruptError(Exception):
+#     pass
+#
+#
+# def load(path: Path):
+#     try:
+#         json.loads(path.read_text(encoding="utf-8"))
+#     except json.JSONDecodeError as e:
+#         raise DeckCorruptError(f"corrupt deck {path}") from e
+#
+#
+# def load_clean(path: Path):
+#     try:
+#         json.loads(path.read_text(encoding="utf-8"))
+#     except json.JSONDecodeError:
+#         raise DeckCorruptError(f"corrupt deck {path}") from None
+#
+#
+# def delete_missing_file(path: Path):
+#     with suppress(FileNotFoundError):
+#         path.unlink()
+#
+#
+# @contextmanager
+# def mark_running(path: Path):
+#     flag = path.with_suffix(".running")
+#     flag.touch()
+#
+#     try:
+#         yield flag
+#     finally:
+#         flag.unlink(missing_ok=True)
+#
+#
+# try:
+#     print("calling mark_running")
+#     genn = mark_running(path=Path("test.txt"))
+#     print(genn.gen.send(None))
+# except FileNotFoundError:
+#     print("exception handled")
+#
+# from collections.abc import Iterator
+#
+#
+# def iter_even(xs: list[int]) -> Iterator[int]:
+#     for x in xs:
+#         if x % 2 == 0:
+#             yield x
+#
+#
+# print(list(iter_even([1, 2, 3, 4, 5])) == [2, 4])
+# # print(next(iter_even([1])))
+#
+#
+# square_list: list[int] = [x * x for x in range(5)]
+# square_gen: Iterator[int] = (x * x for x in range(5))
+#
+# print(square_list)
+# print(list(square_gen))
+# print(list(square_gen))

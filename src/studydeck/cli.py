@@ -21,17 +21,13 @@ def cmd_add(deck: Deck, question: str, answer: str, tags: list[str]) -> None:
 
 
 def cmd_list(deck: Deck, tag: str | None) -> None:
-    cards = deck.cards
+    cards: list[Card] = list(deck.iter_cards(tag))
 
-    if tag is not None:
-        q = tag.lower()
-        cards = [c for c in cards if any(q in t.lower() for t in c.tags)]
-
-    if len(cards) == 0:
-        print("No match")
-    else:
-        for c in cards:
-            print(c.to_dict())
+    if not cards:
+        print("no matches" if tag else "deck empty")
+        return
+    for card in cards:
+        print(f"- {card.question}")
 
 
 def cmd_stats(deck: Deck) -> None:

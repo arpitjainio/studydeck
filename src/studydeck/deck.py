@@ -1,4 +1,5 @@
 import json
+from collections.abc import Iterator
 from pathlib import Path
 
 from studydeck.errors import DeckCorruptError
@@ -6,7 +7,7 @@ from studydeck.models import Card
 
 
 class Deck:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path) -> None:
         # store path, cards: list[Card] = []
         self.path = path
         self.cards: list[Card] = []
@@ -36,6 +37,12 @@ class Deck:
                 fp=f,
                 indent=2,
             )
+
+    def iter_cards(self, tag: str | None = None) -> Iterator[Card]:
+        q = tag.lower() if tag else None
+        for card in self.cards:
+            if q is None or any(q in t.lower() for t in card.tags):
+                yield card
 
     def __len__(self) -> int:
         return len(self.cards)
